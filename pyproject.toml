@@ -28,7 +28,8 @@ nixtlaverse = [
     "hierarchicalforecast",
     "neuralforecast",
     "statsforecast",
-    "nixtla"
+    "nixtla",
+    "meteorjson[orjson]>=3.13,<4",  # serves nixtla's `import orjson`
 ]
 optional = ["pandas"]
 
@@ -43,3 +44,7 @@ parser = "mkdocstrings_parser"
 testpaths = "tests"
 addopts = "-vv"
 markers = "datasets: tests for datasetsforecast"
+
+[tool.uv]
+# orjson has no patched release for GHSA-x24x-6cph-g679; meteorjson is Trail of Bits' patched fork.
+exclude-dependencies = ["orjson"]
